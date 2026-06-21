@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё расписание | HerMed</title>
+    <link rel="stylesheet" href="css/doctor_schedule.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="price.html">Прайс-лист</a>
+            <a href="login.html">Личный кабинет</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Кабинет врача</h2>
+            <ul class="menu">
+                <li><a href="doctor_cabinet.html">Расписание приёмов</a></li>
+                <li><a href="doctor_schedule.html" class="active">Моё расписание</a></li>
+                <li><a href="#" id="logout-link">Выход</a></li>
+            </ul>
+        </aside>
+
+        <section class="content">
+            <h1>Моё расписание</h1>
+            
+            <div id="notify" class="notify"></div>
+            
+            <!-- Текущее расписание -->
+            <section class="schedule-section">
+                <h2>Текущее расписание</h2>
+                <div id="currentSchedule" class="days-grid">
+                    <p>Загрузка...</p>
+                </div>
+            </section>
+            
+            <!-- Перерывы -->
+            <section class="breaks-section">
+                <h2>Мои перерывы</h2>
+                <div id="currentBreaks">
+                    <p>Загрузка...</p>
+                </div>
+            </section>
+            
+            <!-- Форма отправки заявки -->
+            <section class="request-section">
+                <h2>Предложить изменение</h2>
+                <p class="info">Отправьте заявку администратору. После одобрения изменения вступят в силу.</p>
+    
+                <div class="request-form">
+                    <select id="requestType">
+                        <option value="add_day">Добавить рабочий день</option>
+                        <option value="remove_day">Удалить рабочий день</option>
+                        <option value="add_break">Добавить перерыв</option>
+                        <option value="remove_break">Удалить перерыв</option>
+                        <option value="add_exception">Исключение (отпуск/больничный)</option>
+                    </select>
+        
+                    <!-- Блок для выбора дня недели -->
+                    <div id="daySelectContainer" style="display: none;">
+                        <label>День недели:</label>
+                        <select id="requestDayOfWeek">
+                            <option value="1">Понедельник</option>
+                            <option value="2">Вторник</option>
+                            <option value="3">Среда</option>
+                            <option value="4">Четверг</option>
+                            <option value="5">Пятница</option>
+                            <option value="6">Суббота</option>
+                            <option value="0">Воскресенье</option>
+                        </select>
+                    </div>
+        
+                    <!-- Блок для выбора времени -->
+                    <div id="timeContainer" style="display: none;">
+                        <label>Время работы:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="time" id="requestStartTime" placeholder="Начало" step="900">
+                            <input type="time" id="requestEndTime" placeholder="Конец" step="900">
+                        </div>
+                    </div>
+        
+                    <!-- Блок для выбора конкретной даты -->
+                   <div id="dateContainer" style="display: none;">
+                        <label>Дата:</label>
+                            <input type="date" id="requestDate">
+                    </div>
+        
+                    <!-- Блок для выбора работает/не работает -->
+                    <div id="workingContainer" style="display: none;">
+                        <label>Режим:</label>
+                        <select id="requestIsWorking">
+                            <option value="0">Не работает (отпуск/больничный)</option>
+                            <option value="1">Работает (в выходной день)</option>
+                        </select>
+                    </div>
+        
+                    <!-- Блок для выбора перерыва на удаление (только для remove_break) -->
+                    <div id="breakToRemoveContainer" style="display: none;">
+                        <label>Выберите перерыв для удаления:</label>
+                        <select id="breakToRemoveSelect">
+                            <option value="">-- Загрузка перерывов --</option>
+                        </select>
+                    </div>
+        
+                    <!-- Блок для выбора дня на удаление (только для remove_day) -->
+                    <div id="dayToRemoveContainer" style="display: none;">
+                        <label>Выберите день для удаления:</label>
+                        <select id="dayToRemoveSelect">
+                            <option value="">-- Загрузка рабочих дней --</option>
+                        </select>
+                    </div>
+        
+                    <div>
+                        <textarea id="requestReason" placeholder="Причина изменения (необязательно)" rows="2"></textarea>
+                    </div>
+        
+                    <button id="sendRequestBtn" class="btn">Отправить заявку</button>
+                </div>
+            </section>
+            
+            <!-- История заявок -->
+            <section class="requests-history">
+                <h2>Мои заявки</h2>
+                <div id="requestsList">
+                    <p>Загрузка...</p>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/doctor_schedule.js"></script>
+</body>
+</html>
