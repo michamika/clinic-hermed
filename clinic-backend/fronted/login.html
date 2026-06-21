@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HerMed — Вход</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="price.html">Прайс-лист</a>
+      <a href="login.html" class="active">Личный кабинет</a>
+    </nav>
+  </header>
+  <section class="auth-section">
+    <div class="auth-card">
+      <h1>Личный кабинет HerMed</h1>
+      <p>Войдите или зарегистрируйтесь, чтобы получить доступ к вашим данным.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Вход</button>
+        <button class="tab-btn" onclick="switchTab('register')">Регистрация</button>
+      </div>
+      <div id="notify"></div>
+      <!-- Вход -->
+      <form id="login" class="auth-form active">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="Введите email" required />
+
+        <label>Пароль</label>
+        <input id="loginPassword" type="password" placeholder="Введите пароль" required />
+
+        <button type="submit" class="btn">Войти</button>
+      </form>
+      <!-- Регистрация -->
+      <form id="register" class="auth-form">
+        <label>ФИО</label>
+        <input id="regName" type="text" placeholder="Введите ваше имя" required />
+
+        <label>Email</label>
+        <input id="regEmail" type="email" placeholder="Введите email" required />
+
+        <label>Пароль</label>
+        <input id="regPassword" type="password" placeholder="Создайте пароль" required />
+
+        <button type="submit" class="btn">Зарегистрироваться</button>
+      </form>
+    </div>
+  </section>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.tab-btn[onclick="switchTab(\''+tab+'\')"]').classList.add('active');
+    }
+    // вход
+    document.getElementById('login').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const notify = document.getElementById('notify');
+      notify.textContent = '...';
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: loginEmail.value,
+          password: loginPassword.value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          location.href = 'patient.html';
+        } else {
+          notify.textContent = "Ошибка: " + data.message;
+        }
+      })
+      .catch(err => {
+        notify.textContent = "Ошибка: " + err.message;
+      });
+    });
+    // регистрация
+    document.getElementById('register').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const notify = document.getElementById('notify');
+      notify.textContent = '...';
+      fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: regName.value,
+          email: regEmail.value,
+          password: regPassword.value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          location.href = 'patient.html';
+        } else {
+          notify.textContent = "Ошибка: " + data.message;
+        }
+      })
+      .catch(err => {
+        notify.textContent = "Ошибка: " + err.message;
+      });
+    });
+  </script>
+</body>
+</html>

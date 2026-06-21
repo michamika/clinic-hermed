@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Врачи - Админ-панель | HerMed</title>
+    <link rel="stylesheet" href="css/admin.work.css"">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="price.html">Прайс-лист</a>
+            <a href="login.html">Личный кабинет</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Админ-панель</h2>
+            <ul class="menu">
+                <li><a href="admin.html">Главная</a></li>
+                <li><a href="#" id="logout-link">Выход</a></li>
+            </ul>
+        </aside>
+
+        <section class="content">
+            <h1>Управление врачами</h1>
+            <div id="notify"></div>
+
+            <section id="add-doctor">
+                <h2>Добавить нового врача</h2>
+                <form id="doctor-form" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ФИО врача:</label>
+                            <input type="text" id="doctor_name" placeholder="Иванова Анна Петровна" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Специализация:</label>
+                            <input type="text" id="specialization" placeholder="Гинеколог">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Телефон:</label>
+                            <input type="text" id="doctor_phone" placeholder="+7 (999) 123-45-67">
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="doctor_email" placeholder="doctor@clinic.ru">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Добавить врача</button>
+                </form>
+            </section>
+
+            <section id="doctors-list-section">
+                <h2>Список врачей</h2>
+                <ul id="doctors-list">
+                    <li>Загрузка врачей...</li>
+                </ul>
+            </section>
+        </section>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/doctors.js"></script>
+    <script>
+        document.getElementById('logout-link')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (typeof logout === 'function') logout();
+        });
+    </script>
+</body>
+</html>

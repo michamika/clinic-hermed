@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление расписанием врачей | HerMed</title>
+    <link rel="stylesheet" href="css/admin.work.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="price.html">Прайс-лист</a>
+            <a href="login.html">Личный кабинет</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Админ-панель</h2>
+            <ul class="menu">
+                <li><a href="admin.html">Главная</a></li>
+                <li><a href="#" id="logout-link">Выход</a></li>
+            </ul>
+        </aside>
+
+        <section class="content">
+            <h1>Управление расписанием врачей</h1>
+            
+            <div id="notify" class="notify"></div>
+            
+            <!-- Выбор врача -->
+            <div class="doctor-selector">
+                <label for="doctorSelect">Выберите врача:</label>
+                <select id="doctorSelect">
+                    <option value="">-- Загрузка врачей --</option>
+                </select>
+            </div>
+            
+            <div id="scheduleContent" style="display: none;">
+                <!-- Базовое расписание -->
+                <section class="schedule-section">
+                    <h2>Базовое расписание</h2>
+                    <p class="info">Настройте часы работы врача по дням недели</p>
+                    
+                    <div class="days-grid" id="daysGrid">
+                        <!-- Дни недели будут добавлены через JS -->
+                    </div>
+                </section>
+                
+                <!-- Перерывы -->
+                <section class="breaks-section">
+                    <h2>Перерывы</h2>
+                    <p class="info">Настройте перерывы (обеденные, технические)</p>
+                    
+                    <div class="add-break-form">
+                        <select id="breakType">
+                            <option value="weekly">Еженедельный (каждый день)</option>
+                            <option value="specific">Конкретная дата</option>
+                        </select>
+                        <input type="time" id="breakStart" placeholder="Начало">
+                        <input type="time" id="breakEnd" placeholder="Конец">
+                        <input type="text" id="breakReason" placeholder="Причина (необязательно)">
+                        <div id="breakDateContainer" style="display: none;">
+                            <input type="date" id="breakDate">
+                        </div>
+                        <div id="breakDayContainer" style="display: none;">
+                            <select id="breakDayOfWeek">
+                                <option value="1">Понедельник</option>
+                                <option value="2">Вторник</option>
+                                <option value="3">Среда</option>
+                                <option value="4">Четверг</option>
+                                <option value="5">Пятница</option>
+                                <option value="6">Суббота</option>
+                                <option value="0">Воскресенье</option>
+                            </select>
+                        </div>
+                        <button id="addBreakBtn" class="btn">Добавить перерыв</button>
+                    </div>
+                    
+                    <div id="breaksList">
+                        <p>Нет перерывов</p>
+                    </div>
+                </section>
+                
+                <!-- Исключения -->
+                <section class="exceptions-section">
+                    <h2>Исключения</h2>
+                    <p class="info">Отпуск, больничный, работа в выходной</p>
+                    
+                    <div class="add-exception-form">
+                        <input type="date" id="exceptionDate">
+                        <select id="exceptionType">
+                            <option value="not_working">Не работает</option>
+                            <option value="working">Работает (в выходной)</option>
+                        </select>
+                        <div id="customTimeContainer" style="display: none;">
+                            <input type="time" id="exceptionStart" placeholder="Начало">
+                            <input type="time" id="exceptionEnd" placeholder="Конец">
+                        </div>
+                        <input type="text" id="exceptionReason" placeholder="Причина">
+                        <button id="addExceptionBtn" class="btn">Добавить исключение</button>
+                    </div>
+                    
+                    <div id="exceptionsList">
+                        <p>Нет исключений</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/schedule.js"></script>
+    <script>
+        document.getElementById('logout-link')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (typeof logout === 'function') logout();
+        });
+    </script>
+</body>
+</html>

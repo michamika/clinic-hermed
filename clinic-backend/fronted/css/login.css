@@ -1,0 +1,142 @@
+:root {
+  --accent: #8B008B;
+  --bg1: #d6a1d9;  
+  --bg2: url('../images/background/m.jpg') center center no-repeat;
+  background-size: cover;
+section#about {
+  background: linear-gradient(rgba(255, 255, 255, 0.821), rgba(255, 255, 255, 0.826)),
+              url('../images/background/2.jpg') center center no-repeat;
+  background-size: cover;
+}  
+section#contact {
+   background: linear-gradient(rgba(255, 255, 255, 0.821), rgba(255, 255, 255, 0.826)),
+              url('../images/background/5.jpg') center center no-repeat;
+  background-size: cover;
+}
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: right;
+  gap: 14px;
+  padding: 16px;
+}
+
+nav a {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+nav a:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.auth-section {
+  background-color: #d6a1d9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #222;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 360px;
+}
+
+.auth-card h1 {
+  color: #b254b2;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  background: #f3d8f6;
+  border: 1px solid #b254b2;
+  color: #8B008B;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background: #b254b2;
+  color: white;
+}
+
+.auth-form {
+  display: none;
+  flex-direction: column;
+  text-align: left;
+}
+
+.auth-form.active {
+  display: flex;
+}
+
+.auth-form label {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #8B008B;
+}
+
+.auth-form input {
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #b254b2;
+  border-radius: 8px;
+  outline: none;
+}
+
+.btn {
+  background: #b254b2;
+  color: white;
+  border: none;
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #8B008B;
+}
